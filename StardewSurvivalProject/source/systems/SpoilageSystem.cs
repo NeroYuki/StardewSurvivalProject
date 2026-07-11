@@ -202,10 +202,6 @@ namespace StardewSurvivalProject.source.systems
         {
             if (container == null) return ContainerType.None;
 
-            // Check if it's a fridge (built-in kitchen fridge)
-            if (container is Chest chest && chest.fridge.Value)
-                return ContainerType.MiniFridge;
-
             // Prefer the explicit modData tag written at placement time (most reliable).
             if (container.modData.TryGetValue("SSP.CustomContainer", out string customTag))
             {
@@ -219,6 +215,10 @@ namespace StardewSurvivalProject.source.systems
             if (name == PortableCoolerName) return ContainerType.PortableCooler;
             if (name == MiniFridgeName) return ContainerType.MiniFridge;
             if (name == ChestFreezerName) return ContainerType.ChestFreezer;
+
+            // Built-in kitchen fridge (untagged) — treat as Mini Fridge tier.
+            if (container is Chest chest && chest.fridge.Value)
+                return ContainerType.MiniFridge;
 
             // Any regular chest
             if (container is Chest playerChest && playerChest.playerChest.Value)
