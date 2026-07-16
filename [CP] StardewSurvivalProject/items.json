@@ -332,7 +332,7 @@
                     "SpriteIndex": 0
                 },
                 "{{ModId}}_Freezer": {
-                    "Name": "Freezer",
+                    "Name": "Chest Freezer",
                     "Displayname": "Chest Freezer",
                     "Description": "A powerful freezer that significantly extends food life. Increases freshness by 250%.",
                     "Price": 5000,

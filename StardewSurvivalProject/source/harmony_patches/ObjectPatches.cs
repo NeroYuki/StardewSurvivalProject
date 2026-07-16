@@ -71,6 +71,12 @@ namespace StardewSurvivalProject.source.harmony_patches
                 var chest = new Chest(playerChest: true, tile, __instance.ItemId);
                 // Tag the chest so SpoilageSystem can classify it even if Name lookup ever changes.
                 chest.modData["SSP.CustomContainer"] = name;
+
+                // Mini Fridge / Chest Freezer should inherit the vanilla kitchen fridge behavior
+                // (cooking-menu ingredient access, fridge glow, etc.). Portable Cooler stays a plain chest.
+                if (name == systems.SpoilageSystem.MiniFridgeName || name == systems.SpoilageSystem.ChestFreezerName)
+                    chest.fridge.Value = true;
+
                 location.objects[tile] = chest;
             }
             catch (Exception ex)
